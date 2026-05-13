@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const user = JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
 
   if (!user) {
-    window.location.href = 'login.html';
+    window.location.href = 'index.html';
     return;
   }
 
@@ -14,20 +14,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const amazonStatus = document.getElementById('amazon-status');
 
   if (userName) userName.textContent = displayName;
-  if (profileEmail) profileEmail.textContent = user.email || 'seller@example.com';
+  if (profileEmail) profileEmail.textContent = user.email || 'seller@clawbackrecovery.com';
   if (userAvatar) userAvatar.textContent = (displayName[0] || 'S').toUpperCase();
   if (amazonStatus) amazonStatus.textContent = user.amazonConnected ? 'Amazon connected' : 'Amazon pending';
 
   document.getElementById('logout-btn')?.addEventListener('click', () => {
     localStorage.removeItem(CURRENT_USER_KEY);
-    window.location.href = 'login.html';
+    window.location.href = 'index.html';
   });
 
   document.getElementById('dashboard-amazon-connect')?.addEventListener('click', () => {
     const connectedUser = { ...user, amazonConnected: true };
     localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(connectedUser));
-    if (amazonStatus) amazonStatus.textContent = 'Amazon connected';
-    alert('Amazon OAuth authorization simulated. Backend SP-API token exchange can be connected here.');
+    if (amazonStatus) amazonStatus.textContent = 'Amazon connection queued';
   });
 
   document.getElementById('track-shipment-btn')?.addEventListener('click', () => {

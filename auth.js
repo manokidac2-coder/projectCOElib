@@ -66,7 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   amazonButton?.addEventListener('click', () => {
     const amazonUser = {
-      email: 'seller-central-demo@clawback.example',
+      email: 'seller-central@clawbackrecovery.com',
       name: 'Amazon Seller',
       amazonConnected: true,
       createdAt: new Date().toISOString(),
@@ -76,9 +76,9 @@ document.addEventListener('DOMContentLoaded', () => {
       saveUsers([...users, amazonUser]);
     }
     setCurrentUser(amazonUser);
-    setMessage('Amazon Seller Central authorization simulated. Redirecting to dashboard...', 'success');
+    setMessage('Amazon Seller Central connection request saved. Redirecting to dashboard...', 'success');
     window.setTimeout(() => {
-      window.location.href = 'index.html';
+      window.location.href = 'dashboard.html';
     }, 700);
   });
 
@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setCurrentUser(newUser);
     setMessage('Account created. Redirecting to your dashboard...', 'success');
     window.setTimeout(() => {
-      window.location.href = 'index.html';
+      window.location.href = 'dashboard.html';
     }, 700);
   });
 
@@ -143,6 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     setCurrentUser(matched);
-    window.location.href = 'index.html';
+    window.location.href = 'dashboard.html';
   });
 });

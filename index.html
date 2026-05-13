@@ -4,185 +4,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard | CLAW BACK</title>
+  <title>CLAW BACK | Amazon FBA Reimbursement Recovery</title>
+  <meta name="description" content="CLAW BACK helps Amazon sellers organize FBA inbound shipment discrepancies, reimbursement cases, and recovery workflows from one professional dashboard." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body class="dashboard-shell">
-  <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
-    <a class="brand-mark dashboard-brand" href="index.html">
+<body class="site-shell">
+  <header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="CLAW BACK home">
       <span class="brand-icon material-icons" aria-hidden="true">assignment_return</span>
       <span>CLAW BACK</span>
     </a>
-    <nav class="side-nav">
-      <a class="active" href="#overview"><span class="material-icons" aria-hidden="true">dashboard</span>Dashboard Overview</a>
-      <a href="#shipments"><span class="material-icons" aria-hidden="true">local_shipping</span>Lost Inbound Shipments</a>
-      <a href="#cases"><span class="material-icons" aria-hidden="true">fact_check</span>Case Status</a>
-      <a href="#payments"><span class="material-icons" aria-hidden="true">credit_card</span>Payment Methods</a>
-      <a href="#help"><span class="material-icons" aria-hidden="true">support_agent</span>Help</a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#platform">Platform</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
     </nav>
-  </aside>
+    <div class="site-actions">
+      <a class="secondary-btn" href="login.html#signin-panel">Login</a>
+      <a class="primary-btn" href="#start">Start Free Review</a>
+    </div>
+  </header>
 
-  <div class="dashboard-content">
-    <header class="topbar">
+  <main>
+    <section class="official-hero">
+      <div class="official-hero-copy">
+        <span class="eyebrow">Amazon FBA reimbursement recovery</span>
+        <h1>Recover missed Amazon reimbursements with a cleaner, faster case workflow.</h1>
+        <p>
+          CLAW BACK gives sellers a professional command center for inbound shipment shortages, case preparation, reimbursement tracking, and payment onboarding.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#start">Create Your Account</a>
+          <a class="secondary-btn" href="#platform">View Platform</a>
+        </div>
+        <div class="trust-row" aria-label="Service highlights">
+          <span><strong>FBA</strong> inbound reconciliation</span>
+          <span><strong>Case</strong> status management</span>
+          <span><strong>Secure</strong> seller onboarding</span>
+        </div>
+      </div>
+      <aside class="official-dashboard-preview" aria-label="Dashboard preview">
+        <div class="preview-topline">
+          <span>Recovery Overview</span>
+          <strong>$12,430</strong>
+        </div>
+        <div class="preview-bars">
+          <span style="--bar: 82%"></span>
+          <span style="--bar: 56%"></span>
+          <span style="--bar: 68%"></span>
+        </div>
+        <div class="preview-list">
+          <div><span class="status warning">Investigate</span><strong>FBA17X9Q2</strong></div>
+          <div><span class="status success">Reimbursed</span><strong>CASE-92118</strong></div>
+          <div><span class="status neutral">Draft</span><strong>CASE-93002</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="platform" class="official-section">
+      <div class="section-heading centered">
+        <span class="eyebrow">Platform</span>
+        <h2>Everything sellers need after inventory goes missing.</h2>
+        <p>Built for operators who want a clear process from shipment review to reimbursement follow-up.</p>
+      </div>
+      <div class="feature-grid-official">
+        <article>
+          <span class="material-icons" aria-hidden="true">local_shipping</span>
+          <h3>Lost inbound shipments</h3>
+          <p>Track shipment IDs, carrier tracking numbers, received status, and shortage notes in one organized table.</p>
+        </article>
+        <article>
+          <span class="material-icons" aria-hidden="true">fact_check</span>
+          <h3>Case preparation</h3>
+          <p>Group evidence, case notes, timelines, and reimbursement status before submitting or following up.</p>
+        </article>
+        <article>
+          <span class="material-icons" aria-hidden="true">payments</span>
+          <h3>Payment onboarding</h3>
+          <p>Connect billing details for active subscriptions and recovery-service payment workflows.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="official-section split-section">
       <div>
-        <span class="eyebrow">Seller reimbursement workspace</span>
-        <h1>Welcome back, <span id="user-name">Seller</span>!</h1>
+        <span class="eyebrow">Process</span>
+        <h2>A straightforward recovery workflow.</h2>
+        <p>CLAW BACK is structured to make reimbursement operations understandable for sellers and easy to extend with secure integrations.</p>
       </div>
-      <div class="profile-menu">
-        <span class="avatar" id="user-avatar" aria-hidden="true">S</span>
-        <div>
-          <strong id="profile-email">seller@example.com</strong>
-          <span id="amazon-status">Amazon pending</span>
-        </div>
-        <button id="logout-btn" class="icon-btn" type="button" aria-label="Logout">
-          <span class="material-icons" aria-hidden="true">logout</span>
-        </button>
+      <ol class="process-list">
+        <li><strong>Create account</strong><span>Register with email and accept the service terms.</span></li>
+        <li><strong>Connect Amazon</strong><span>Prepare Seller Central authorization for your SP-API integration.</span></li>
+        <li><strong>Review shipments</strong><span>Identify missing units and track new inbound discrepancies.</span></li>
+        <li><strong>Manage cases</strong><span>Monitor draft, pending, and reimbursed case states.</span></li>
+      </ol>
+    </section>
+
+    <section id="pricing" class="official-section pricing-card">
+      <div>
+        <span class="eyebrow">Pricing</span>
+        <h2>Recovery Growth Plan</h2>
+        <p>Use a focused dashboard for reimbursement workflows and connect payment processing when billing is ready.</p>
       </div>
-    </header>
+      <div class="price-box">
+        <strong>Performance-based</strong>
+        <span>Built for recovered-value programs</span>
+        <a class="primary-btn" href="#start">Get Started</a>
+      </div>
+    </section>
 
-    <main>
-      <section id="overview" class="overview-grid" aria-label="Account summary">
-        <article class="metric-card">
-          <span class="material-icons" aria-hidden="true">inventory_2</span>
-          <strong>18</strong>
-          <p>Shipments monitored</p>
-        </article>
-        <article class="metric-card">
-          <span class="material-icons" aria-hidden="true">report_problem</span>
-          <strong>5</strong>
-          <p>Potential lost inbound issues</p>
-        </article>
-        <article class="metric-card">
-          <span class="material-icons" aria-hidden="true">pending_actions</span>
-          <strong>7</strong>
-          <p>Open reimbursement cases</p>
-        </article>
-        <article class="metric-card">
-          <span class="material-icons" aria-hidden="true">paid</span>
-          <strong>$12.4K</strong>
-          <p>Estimated recoverable value</p>
-        </article>
-      </section>
+    <section id="start" class="official-section signup-cta-section">
+      <div>
+        <span class="eyebrow">Start now</span>
+        <h2>Create your CLAW BACK account.</h2>
+        <p>Open the official registration page to create an account or sign in to an existing dashboard.</p>
+      </div>
+      <div class="cta-card">
+        <a class="primary-btn full-width" href="login.html">Go to Sign Up</a>
+        <a class="secondary-btn full-width" href="login.html#signin-panel">Login</a>
+      </div>
+    </section>
 
-      <section class="dashboard-section connect-panel">
-        <div>
-          <span class="eyebrow">Amazon Seller Central</span>
-          <h2>Connect your Seller Central account</h2>
-          <p>Redirect sellers through Amazon OAuth 2.0, exchange the authorization code on your backend, then use SP-API to sync FBA inbound shipments and cases.</p>
-        </div>
-        <button id="dashboard-amazon-connect" class="amazon-btn" type="button">
-          <span class="material-icons" aria-hidden="true">storefront</span>
-          Connect Amazon
-        </button>
-      </section>
+    <section id="faq" class="official-section faq-grid">
+      <article>
+        <h3>Does this connect directly to Amazon?</h3>
+        <p>The page is ready for Seller Central authorization wiring. Your secure server should handle OAuth token exchange and SP-API calls.</p>
+      </article>
+      <article>
+        <h3>Can I add Stripe or PayPal?</h3>
+        <p>Yes. The dashboard includes a payment-management area designed for hosted payment elements or SDK integrations.</p>
+      </article>
+    </section>
+  </main>
 
-      <section id="shipments" class="dashboard-section">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">Lost Inbound Shipments</span>
-            <h2>Shipment tracking</h2>
-          </div>
-          <button id="track-shipment-btn" class="primary-btn" type="button">Track New Shipment</button>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Shipment ID</th>
-                <th>Tracking #</th>
-                <th>Date</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="shipments-table-body">
-              <tr>
-                <td>FBA17X9Q2</td>
-                <td>1Z9842W039</td>
-                <td>May 9, 2026</td>
-                <td><span class="status warning">Investigate</span></td>
-                <td><button class="text-btn" type="button">Open case</button></td>
-              </tr>
-              <tr>
-                <td>FBA16K8L7</td>
-                <td>TBA3084412</td>
-                <td>May 6, 2026</td>
-                <td><span class="status success">Received</span></td>
-                <td><button class="text-btn" type="button">View</button></td>
-              </tr>
-              <tr>
-                <td>FBA15M3P1</td>
-                <td>940551120</td>
-                <td>May 1, 2026</td>
-                <td><span class="status danger">Missing units</span></td>
-                <td><button class="text-btn" type="button">Open case</button></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="cases" class="dashboard-section">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow">Case Status</span>
-            <h2>Reimbursement case timeline</h2>
-          </div>
-          <button class="secondary-btn" type="button">View All Cases</button>
-        </div>
-        <div class="case-grid">
-          <article class="case-card">
-            <span class="status warning">Awaiting Amazon</span>
-            <h3>CASE-92841 · FBA17X9Q2</h3>
-            <p>Documentation submitted for missing units. Follow-up scheduled in 24 hours.</p>
-          </article>
-          <article class="case-card">
-            <span class="status success">Reimbursed</span>
-            <h3>CASE-92118 · FBA14A6D4</h3>
-            <p>$1,840.22 credited after proof-of-delivery review.</p>
-          </article>
-          <article class="case-card">
-            <span class="status neutral">Draft</span>
-            <h3>CASE-93002 · FBA15M3P1</h3>
-            <p>Needs invoice and unit reconciliation before submission.</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="payments" class="dashboard-section payment-grid">
-        <div>
-          <span class="eyebrow">Payment Management</span>
-          <h2>Add payment info</h2>
-          <p>Use this panel for Stripe Elements or PayPal SDK. Never store raw card data in the browser.</p>
-          <div class="mock-card-form" aria-label="Payment form placeholder">
-            <div>•••• •••• •••• 4242</div>
-            <span>Stripe Elements placeholder</span>
-          </div>
-          <button class="primary-btn" type="button">Update Payment Method</button>
-        </div>
-        <div class="payment-history">
-          <h3>Subscription</h3>
-          <p><strong>Recovery Growth Plan</strong></p>
-          <p>Next billing: June 13, 2026</p>
-          <button class="text-btn" type="button">Change Subscription Plan</button>
-        </div>
-      </section>
-    </main>
-
-    <footer id="help" class="dashboard-footer">
+  <footer class="official-footer">
+    <a class="brand-mark" href="index.html">
+      <span class="brand-icon material-icons" aria-hidden="true">assignment_return</span>
+      <span>CLAW BACK</span>
+    </a>
+    <div>
       <a href="#">Terms of Service</a>
       <a href="#">Privacy Policy</a>
-      <a href="#">Help</a>
-      <span>Contact: support@clawback.example</span>
-    </footer>
-  </div>
-
-  <script src="scripts.js"></script>
+      <a href="#faq">Help</a>
+      <span>support@clawbackrecovery.com</span>
+    </div>
+  </footer>
 </body>
 
 </html>
