@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon Recovery Specialist | Support Desk</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body class="amazon-body">
+    <main class="amazon-page">
+        <nav class="amazon-nav" aria-label="Amazon recovery page navigation">
+            <a class="amazon-brand" href="amazon-recovery.html" aria-label="Amazon Recovery Specialist home">
+                <span class="amazon-smile" aria-hidden="true"></span>
+                <span>Recovery Specialist</span>
+            </a>
+            <div class="amazon-nav-links">
+                <a href="#workflow">Workflow</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <a class="amazon-nav-cta" href="#contact">Open a case</a>
+        </nav>
+
+        <section class="amazon-hero">
+            <div class="amazon-hero-copy">
+                <span class="amazon-eyebrow">Amazon Recovery Specialist Desk</span>
+                <h1>Resolve account, order, and refund recovery issues with confidence.</h1>
+                <p>
+                    A focused support webpage for recovery specialists who guide customers through secure account restoration,
+                    missing shipment checks, refund follow-ups, and escalation readiness.
+                </p>
+                <div class="amazon-hero-actions">
+                    <a class="amazon-primary-btn" href="#contact">Start recovery request</a>
+                    <a class="amazon-secondary-btn" href="#workflow">View workflow</a>
+                </div>
+                <div class="amazon-trust-row" aria-label="Support highlights">
+                    <span><strong>24/7</strong> case intake</span>
+                    <span><strong>3-step</strong> triage</span>
+                    <span><strong>Secure</strong> verification</span>
+                </div>
+            </div>
+            <div class="amazon-hero-panel" aria-label="Recovery case preview">
+                <div class="amazon-case-card">
+                    <div class="amazon-case-header">
+                        <span class="material-icons" aria-hidden="true">verified_user</span>
+                        <div>
+                            <strong>Recovery Case</strong>
+                            <small>Priority review queue</small>
+                        </div>
+                    </div>
+                    <div class="amazon-progress-list">
+                        <div class="amazon-progress-item complete">
+                            <span></span>
+                            Identity and account details received
+                        </div>
+                        <div class="amazon-progress-item active">
+                            <span></span>
+                            Transaction and shipment review in progress
+                        </div>
+                        <div class="amazon-progress-item">
+                            <span></span>
+                            Resolution plan pending customer confirmation
+                        </div>
+                    </div>
+                </div>
+                <div class="amazon-response-card">
+                    <span class="material-icons" aria-hidden="true">support_agent</span>
+                    <div>
+                        <strong>Specialist note</strong>
+                        <p>Document every checkpoint clearly before escalation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="amazon-section" id="workflow">
+            <div class="amazon-section-heading">
+                <span class="amazon-eyebrow">Recovery workflow</span>
+                <h2>Simple steps for complete case handling</h2>
+            </div>
+            <div class="amazon-steps">
+                <article class="amazon-step-card">
+                    <span>01</span>
+                    <h3>Verify safely</h3>
+                    <p>Confirm customer details, order references, and account signals before discussing sensitive case information.</p>
+                </article>
+                <article class="amazon-step-card">
+                    <span>02</span>
+                    <h3>Investigate context</h3>
+                    <p>Review delivery scans, refund status, payment events, and previous support notes to understand the full recovery path.</p>
+                </article>
+                <article class="amazon-step-card">
+                    <span>03</span>
+                    <h3>Resolve or escalate</h3>
+                    <p>Provide next steps, gather missing documents, or route the case to the correct escalation team with complete notes.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="amazon-section amazon-services" id="services">
+            <div class="amazon-services-copy">
+                <span class="amazon-eyebrow">Specialist coverage</span>
+                <h2>Built for the most common recovery conversations.</h2>
+                <p>
+                    Use this page as a clean customer-facing or internal support hub for recovery requests that need clear status,
+                    accurate documentation, and calm guidance.
+                </p>
+            </div>
+            <div class="amazon-service-grid">
+                <article class="amazon-service-card">
+                    <span class="material-icons" aria-hidden="true">lock_reset</span>
+                    <h3>Account recovery</h3>
+                    <p>Help customers regain secure account access after verification and risk checks.</p>
+                </article>
+                <article class="amazon-service-card">
+                    <span class="material-icons" aria-hidden="true">local_shipping</span>
+                    <h3>Package recovery</h3>
+                    <p>Track missing, delayed, or misdelivered packages and prepare replacement guidance.</p>
+                </article>
+                <article class="amazon-service-card">
+                    <span class="material-icons" aria-hidden="true">payments</span>
+                    <h3>Refund recovery</h3>
+                    <p>Review refund timelines, transaction status, and supporting evidence for follow-up.</p>
+                </article>
+                <article class="amazon-service-card">
+                    <span class="material-icons" aria-hidden="true">assignment_turned_in</span>
+                    <h3>Escalation notes</h3>
+                    <p>Keep complete case summaries ready for leadership, carrier, or payments teams.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="amazon-contact" id="contact">
+            <div>
+                <span class="amazon-eyebrow">Ready for intake</span>
+                <h2>Open a recovery request</h2>
+                <p>Collect the customer's issue type, order information, and best contact channel before starting the review.</p>
+            </div>
+            <form class="amazon-contact-form">
+                <label>
+                    Customer name
+                    <input type="text" name="customer-name" placeholder="Enter customer name">
+                </label>
+                <label>
+                    Recovery type
+                    <select name="recovery-type">
+                        <option>Account recovery</option>
+                        <option>Package recovery</option>
+                        <option>Refund recovery</option>
+                        <option>Escalation review</option>
+                    </select>
+                </label>
+                <label>
+                    Case details
+                    <textarea name="case-details" rows="4" placeholder="Summarize the recovery request"></textarea>
+                </label>
+                <button type="button">Create case draft</button>
+            </form>
+        </section>
+    </main>
+</body>
+
+</html>

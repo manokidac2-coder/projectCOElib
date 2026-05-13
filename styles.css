@@ -3519,3 +3519,501 @@ button {
 .shared-hero-media {
     border-radius: 18px;
 }
+
+/* Amazon Recovery Specialist page */
+body.amazon-body {
+    display: block;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at top left, rgba(255, 153, 0, 0.18), transparent 32%),
+        linear-gradient(135deg, #101820 0%, #172435 52%, #0b1118 100%);
+    color: #f8fafc;
+    font-family: 'Manrope', Arial, sans-serif;
+}
+
+.top-menu-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.amazon-page {
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 26px 0 56px;
+}
+
+.amazon-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.06);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(18px);
+}
+
+.amazon-brand,
+.amazon-nav-links,
+.amazon-hero-actions,
+.amazon-trust-row,
+.amazon-case-header,
+.amazon-response-card {
+    display: flex;
+    align-items: center;
+}
+
+.amazon-brand {
+    gap: 12px;
+    color: #fff;
+    font-family: 'Space Grotesk', 'Manrope', Arial, sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.amazon-smile {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #ff9900;
+    box-shadow: inset 0 -8px 0 rgba(0, 0, 0, 0.08);
+}
+
+.amazon-smile::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 13px;
+    height: 12px;
+    border-bottom: 3px solid #111827;
+    border-radius: 0 0 999px 999px;
+}
+
+.amazon-nav-links {
+    gap: 18px;
+}
+
+.amazon-nav a {
+    color: rgba(248, 250, 252, 0.84);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.amazon-nav a:hover {
+    color: #ffbf55;
+}
+
+.amazon-nav-cta,
+.amazon-primary-btn,
+.amazon-secondary-btn {
+    border-radius: 999px;
+    padding: 12px 18px;
+}
+
+.amazon-nav-cta,
+.amazon-primary-btn {
+    background: linear-gradient(135deg, #ffb84d, #ff9900);
+    color: #111827 !important;
+    box-shadow: 0 16px 34px rgba(255, 153, 0, 0.24);
+}
+
+.amazon-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr);
+    gap: 34px;
+    align-items: center;
+    padding: 74px 0 54px;
+}
+
+.amazon-eyebrow {
+    display: inline-flex;
+    width: fit-content;
+    margin-bottom: 14px;
+    padding: 8px 12px;
+    border: 1px solid rgba(255, 153, 0, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 153, 0, 0.12);
+    color: #ffd899;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.amazon-hero h1,
+.amazon-section-heading h2,
+.amazon-services-copy h2,
+.amazon-contact h2 {
+    margin: 0;
+    font-family: 'Space Grotesk', 'Manrope', Arial, sans-serif;
+    letter-spacing: -0.04em;
+}
+
+.amazon-hero h1 {
+    max-width: 760px;
+    font-size: clamp(3rem, 7vw, 6.3rem);
+    line-height: 0.92;
+}
+
+.amazon-hero p,
+.amazon-services-copy p,
+.amazon-contact p,
+.amazon-step-card p,
+.amazon-service-card p {
+    color: rgba(226, 232, 240, 0.76);
+    line-height: 1.7;
+}
+
+.amazon-hero-copy > p {
+    max-width: 650px;
+    margin: 24px 0 0;
+    font-size: 1.08rem;
+}
+
+.amazon-hero-actions {
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.amazon-primary-btn,
+.amazon-secondary-btn {
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.amazon-secondary-btn {
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+}
+
+.amazon-trust-row {
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.amazon-trust-row span {
+    padding: 10px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(248, 250, 252, 0.76);
+}
+
+.amazon-trust-row strong {
+    color: #ffbf55;
+}
+
+.amazon-hero-panel {
+    position: relative;
+    min-height: 520px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 34px;
+    background:
+        linear-gradient(160deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
+        radial-gradient(circle at top, rgba(255, 153, 0, 0.18), transparent 44%);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.32);
+    overflow: hidden;
+}
+
+.amazon-hero-panel::before {
+    content: '';
+    position: absolute;
+    inset: 34px 42px auto auto;
+    width: 190px;
+    height: 190px;
+    border-radius: 999px;
+    background: #ff9900;
+    opacity: 0.16;
+    filter: blur(6px);
+}
+
+.amazon-case-card,
+.amazon-response-card,
+.amazon-step-card,
+.amazon-service-card,
+.amazon-contact {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(16px);
+}
+
+.amazon-case-card {
+    position: absolute;
+    top: 76px;
+    left: 34px;
+    right: 34px;
+    padding: 26px;
+    border-radius: 26px;
+}
+
+.amazon-case-header {
+    gap: 14px;
+    margin-bottom: 26px;
+}
+
+.amazon-case-header .material-icons {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: rgba(255, 153, 0, 0.18);
+    color: #ffbf55;
+}
+
+.amazon-case-header strong,
+.amazon-response-card strong,
+.amazon-step-card h3,
+.amazon-service-card h3 {
+    color: #fff;
+}
+
+.amazon-case-header small {
+    display: block;
+    margin-top: 4px;
+    color: rgba(226, 232, 240, 0.62);
+}
+
+.amazon-progress-list {
+    display: grid;
+    gap: 18px;
+}
+
+.amazon-progress-item {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 12px;
+    align-items: start;
+    color: rgba(226, 232, 240, 0.68);
+}
+
+.amazon-progress-item span {
+    width: 14px;
+    height: 14px;
+    margin-top: 4px;
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+}
+
+.amazon-progress-item.complete span,
+.amazon-progress-item.active span {
+    border-color: #ff9900;
+    background: #ff9900;
+    box-shadow: 0 0 0 6px rgba(255, 153, 0, 0.12);
+}
+
+.amazon-progress-item.active {
+    color: #fff7ed;
+}
+
+.amazon-response-card {
+    position: absolute;
+    right: 34px;
+    bottom: 54px;
+    left: 88px;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 24px;
+}
+
+.amazon-response-card .material-icons {
+    color: #ffbf55;
+    font-size: 2rem;
+}
+
+.amazon-response-card p {
+    margin: 4px 0 0;
+    color: rgba(226, 232, 240, 0.7);
+}
+
+.amazon-section {
+    padding: 44px 0;
+}
+
+.amazon-section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+}
+
+.amazon-section-heading h2,
+.amazon-services-copy h2,
+.amazon-contact h2 {
+    font-size: clamp(2rem, 4vw, 3.35rem);
+    line-height: 1;
+}
+
+.amazon-steps,
+.amazon-service-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.amazon-steps {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.amazon-step-card,
+.amazon-service-card {
+    border-radius: 24px;
+    padding: 24px;
+}
+
+.amazon-step-card span {
+    color: #ffbf55;
+    font-family: 'Space Grotesk', 'Manrope', Arial, sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.amazon-step-card h3,
+.amazon-service-card h3 {
+    margin: 16px 0 10px;
+}
+
+.amazon-services {
+    display: grid;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.amazon-services-copy {
+    position: sticky;
+    top: 24px;
+}
+
+.amazon-service-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.amazon-service-card .material-icons {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: rgba(255, 153, 0, 0.14);
+    color: #ffbf55;
+}
+
+.amazon-contact {
+    display: grid;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 28px;
+    align-items: start;
+    margin-top: 34px;
+    padding: 30px;
+    border-radius: 30px;
+}
+
+.amazon-contact-form {
+    display: grid;
+    gap: 16px;
+}
+
+.amazon-contact-form label {
+    display: grid;
+    gap: 8px;
+    color: rgba(248, 250, 252, 0.86);
+    font-weight: 700;
+}
+
+.amazon-contact-form input,
+.amazon-contact-form select,
+.amazon-contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 13px 14px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #f8fafc;
+    font: inherit;
+}
+
+.amazon-contact-form textarea {
+    resize: vertical;
+}
+
+.amazon-contact-form button {
+    justify-self: start;
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 20px;
+    background: linear-gradient(135deg, #ffb84d, #ff9900);
+    color: #111827;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media (max-width: 900px) {
+    .amazon-nav,
+    .amazon-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .amazon-nav-links {
+        flex-wrap: wrap;
+    }
+
+    .amazon-hero,
+    .amazon-services,
+    .amazon-contact {
+        grid-template-columns: 1fr;
+    }
+
+    .amazon-hero-panel {
+        min-height: 430px;
+    }
+
+    .amazon-steps,
+    .amazon-service-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .amazon-services-copy {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .amazon-page {
+        width: min(100% - 20px, 1180px);
+        padding-top: 10px;
+    }
+
+    .amazon-hero {
+        padding-top: 42px;
+    }
+
+    .amazon-hero-panel {
+        min-height: 470px;
+    }
+
+    .amazon-case-card,
+    .amazon-response-card {
+        left: 16px;
+        right: 16px;
+    }
+
+    .amazon-case-card {
+        top: 32px;
+    }
+
+    .amazon-response-card {
+        bottom: 28px;
+    }
+}
