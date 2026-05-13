@@ -1,609 +1,188 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Workplace | COE</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"> <!-- Add Material Icons -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | CLAW BACK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="dashboard-shell">
+  <aside class="dashboard-sidebar" aria-label="Dashboard navigation">
+    <a class="brand-mark dashboard-brand" href="index.html">
+      <span class="brand-icon material-icons" aria-hidden="true">assignment_return</span>
+      <span>CLAW BACK</span>
+    </a>
+    <nav class="side-nav">
+      <a class="active" href="#overview"><span class="material-icons" aria-hidden="true">dashboard</span>Dashboard Overview</a>
+      <a href="#shipments"><span class="material-icons" aria-hidden="true">local_shipping</span>Lost Inbound Shipments</a>
+      <a href="#cases"><span class="material-icons" aria-hidden="true">fact_check</span>Case Status</a>
+      <a href="#payments"><span class="material-icons" aria-hidden="true">credit_card</span>Payment Methods</a>
+      <a href="#help"><span class="material-icons" aria-hidden="true">support_agent</span>Help</a>
+    </nav>
+  </aside>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <h2 class="sidebar-title">Student Workplace</h2>
+  <div class="dashboard-content">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Seller reimbursement workspace</span>
+        <h1>Welcome back, <span id="user-name">Seller</span>!</h1>
+      </div>
+      <div class="profile-menu">
+        <span class="avatar" id="user-avatar" aria-hidden="true">S</span>
+        <div>
+          <strong id="profile-email">seller@example.com</strong>
+          <span id="amazon-status">Amazon pending</span>
         </div>
-        <nav class="sidebar-nav">
-            <ul>
-                <li><a href="#" data-page="home"><span class="material-icons">home</span> Home</a></li>
-                <li><a href="#" data-page="tasks"><span class="material-icons">check_circle</span> My Tasks</a></li>
-                <li><a href="#" data-page="members"><span class="material-icons">insights</span> Contribution</a></li>
-                <li><a href="#" data-page="library"><span class="material-icons">library_books</span> Library</a></li>
-                <li><a href="#" data-page="library-upload"><span class="material-icons">cloud_upload</span> Library Upload</a></li>
-                <li><a href="#" data-page="folders"><span class="material-icons">folder</span> Folders</a></li>
-                <li><a href="#" data-page="settings"><span class="material-icons">settings</span> Settings</a></li>
-                <li><a href="#" data-page="admin"><span class="material-icons">admin_panel_settings</span> Admin</a></li>
-            </ul>
-        </nav>
-    </aside>
+        <button id="logout-btn" class="icon-btn" type="button" aria-label="Logout">
+          <span class="material-icons" aria-hidden="true">logout</span>
+        </button>
+      </div>
+    </header>
 
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="menu-panel">
-            <div class="menu-links">
-                <button class="top-menu-button" data-page="home">Home</button>
-                <button class="top-menu-button" data-page="tasks">Tasks</button>
-                <button class="top-menu-button" data-page="members">Contribution</button>
-                <button class="top-menu-button" data-page="library">Library</button>
-                <button class="top-menu-button" data-page="library-upload">Library Upload</button>
-                <button class="top-menu-button" data-page="folders">Folders</button>
-                <button class="top-menu-button" data-page="settings">Settings</button>
-                <button class="top-menu-button" data-page="admin">Admin</button>
-            </div>
-            <div class="workspace-utility-panel">
-                <div class="workspace-utility-copy">
-                    <span class="workspace-badge">COE Academic Workspace</span>
-                    <p>Course materials, reviewer files, and submission tracking in one structured engineering workspace.</p>
-                </div>
-                <button id="logout-btn" class="refresh-btn">Logout</button>
-            </div>
+    <main>
+      <section id="overview" class="overview-grid" aria-label="Account summary">
+        <article class="metric-card">
+          <span class="material-icons" aria-hidden="true">inventory_2</span>
+          <strong>18</strong>
+          <p>Shipments monitored</p>
+        </article>
+        <article class="metric-card">
+          <span class="material-icons" aria-hidden="true">report_problem</span>
+          <strong>5</strong>
+          <p>Potential lost inbound issues</p>
+        </article>
+        <article class="metric-card">
+          <span class="material-icons" aria-hidden="true">pending_actions</span>
+          <strong>7</strong>
+          <p>Open reimbursement cases</p>
+        </article>
+        <article class="metric-card">
+          <span class="material-icons" aria-hidden="true">paid</span>
+          <strong>$12.4K</strong>
+          <p>Estimated recoverable value</p>
+        </article>
+      </section>
+
+      <section class="dashboard-section connect-panel">
+        <div>
+          <span class="eyebrow">Amazon Seller Central</span>
+          <h2>Connect your Seller Central account</h2>
+          <p>Redirect sellers through Amazon OAuth 2.0, exchange the authorization code on your backend, then use SP-API to sync FBA inbound shipments and cases.</p>
         </div>
-        <header class="page-header page-panel" id="home-page" data-page="home">
-            <div class="header-copy">
-                <div class="brand-lockup home-brand-lockup">
-                    <div class="brand-logo" aria-hidden="true">
-                        <span class="material-icons">engineering</span>
-                    </div>
-                    <div class="brand-copy">
-                        <span class="brand-eyebrow">COE Studio</span>
-                        <strong class="brand-title">Student Workplace</strong>
-                    </div>
-                </div>
-                <span class="workspace-kicker">Araullo University | College of Engineering</span>
-                <h1>College of Engineering Workspace</h1>
-                <p>Manage coursework, reviewer materials, and day-to-day engineering tasks in a more organized academic system.</p>
-                <div class="header-highlights">
-                    <span class="header-pill">Civil Engineering</span>
-                    <span class="header-pill">Electrical Engineering</span>
-                    <span class="header-pill">Academic Library</span>
-                </div>
-            </div>
-            <div class="header-actions">
-                <div class="header-visual">
-                    <img src="assets/coe-engineering.jpg" alt="Araullo University College of Engineering">
-                    <div class="header-visual-overlay">
-                        <span class="header-visual-label">COE Campus Visual</span>
-                        <strong>PHINMA Education</strong>
-                    </div>
-                </div>
-                <button id="refresh-dashboard-btn" class="refresh-btn" type="button">Refresh Tasks</button>
-            </div>
-        </header>
+        <button id="dashboard-amazon-connect" class="amazon-btn" type="button">
+          <span class="material-icons" aria-hidden="true">storefront</span>
+          Connect Amazon
+        </button>
+      </section>
 
-        <section id="home-panel" class="student-todo-section page-panel" data-page="home">
-            <div class="todo-card">
-                <div class="home-campus-banner">
-                    <div class="home-campus-copy">
-                        <span class="workspace-badge">Engineering Desk</span>
-                        <h3>Structured for CE and EE coursework</h3>
-                        <p>Keep reviewer uploads, problem entries, and daily academic tasks in one focused and professional engineering environment.</p>
-                    </div>
-                    <div class="home-campus-meta">
-                        <div class="home-campus-stat">
-                            <strong>CE</strong>
-                            <span>Structures, surveying, hydraulics</span>
-                        </div>
-                        <div class="home-campus-stat">
-                            <strong>EE</strong>
-                            <span>Machines, circuits, power systems</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="todo-header">
-                    <div class="todo-stats" id="home-todo-stats">
-                        <div class="todo-stat-card">
-                            <span class="stat-number" id="todo-total-count">0</span>
-                            <span class="stat-label">Total Tasks</span>
-                        </div>
-                        <div class="todo-stat-card">
-                            <span class="stat-number" id="todo-pending-count">0</span>
-                            <span class="stat-label">Pending</span>
-                        </div>
-                        <div class="todo-stat-card">
-                            <span class="stat-number" id="todo-completed-count">0</span>
-                            <span class="stat-label">Completed</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="workspace-overview-grid">
-                    <article class="overview-feature-card">
-                        <div class="overview-feature-copy">
-                            <span class="workspace-badge">Focus Command</span>
-                            <h3 id="focus-headline">Plan your strongest study session</h3>
-                            <p id="focus-summary">Your task board, reviewer library, and problem entries are summarized here so you can act faster.</p>
-                        </div>
-                        <div class="overview-feature-metrics">
-                            <div class="overview-chip">
-                                <strong id="focus-score-value">0</strong>
-                                <span>Focus Score</span>
-                            </div>
-                            <div class="overview-chip">
-                                <strong id="focus-due-today-value">0</strong>
-                                <span>Due Today</span>
-                            </div>
-                        </div>
-                    </article>
-                    <div class="overview-mini-grid">
-                        <article class="overview-mini-card">
-                            <span class="overview-mini-label">Overdue</span>
-                            <strong id="overview-overdue-count">0</strong>
-                            <p id="overview-overdue-copy">No overdue work right now.</p>
-                        </article>
-                        <article class="overview-mini-card">
-                            <span class="overview-mini-label">Upcoming</span>
-                            <strong id="overview-upcoming-title">Clear</strong>
-                            <p id="overview-upcoming-copy">Add a dated task to build your next milestone.</p>
-                        </article>
-                        <article class="overview-mini-card">
-                            <span class="overview-mini-label">Library Depth</span>
-                            <strong id="overview-library-count">0</strong>
-                            <p id="overview-library-copy">Materials ready for quick review.</p>
-                        </article>
-                        <article class="overview-mini-card">
-                            <span class="overview-mini-label">Problem Entries</span>
-                            <strong id="overview-problem-count">0</strong>
-                            <p id="overview-problem-copy">Saved solutions and working notes.</p>
-                        </article>
-                    </div>
-                </div>
-                <form id="home-todo-form" class="todo-form">
-                    <input type="text" id="home-todo-input" placeholder="Add a new task..." required>
-                    <input type="date" id="home-todo-date" class="todo-date-input" required>
-                    <select id="home-todo-priority" class="todo-priority-select">
-                        <option value="Normal">Normal</option>
-                        <option value="High">High Priority</option>
-                        <option value="Low">Low Priority</option>
-                    </select>
-                    <button type="submit">Add Task</button>
-                </form>
-                <div class="todo-toolbar">
-                    <input type="search" id="home-todo-search" placeholder="Search tasks, priorities, or dates">
-                    <select id="home-todo-filter">
-                        <option value="active">Active Only</option>
-                        <option value="all">All Tasks</option>
-                        <option value="completed">Completed Only</option>
-                        <option value="high">High Priority</option>
-                        <option value="overdue">Overdue</option>
-                    </select>
-                    <select id="home-todo-sort">
-                        <option value="dueSoon">Sort: Due Soon</option>
-                        <option value="priority">Sort: Priority</option>
-                        <option value="newest">Sort: Newest</option>
-                        <option value="alphabetical">Sort: A-Z</option>
-                    </select>
-                </div>
-                <div class="home-feature-grid">
-                    <div class="quick-actions-card">
-                        <h3>Quick Actions</h3>
-                        <p>Jump to common student workflow actions.</p>
-                        <div class="quick-actions-grid">
-                            <button id="quick-create-folder" class="quick-action-btn">Create Folder</button>
-                            <button id="quick-upload-file" class="quick-action-btn">Upload File</button>
-                            <button id="quick-add-problem" class="quick-action-btn">Add Problem</button>
-                            <button id="quick-open-library" class="quick-action-btn">Open Library</button>
-                        </div>
-                    </div>
-                    <div class="recent-activity-card">
-                        <h3>Recent Activity</h3>
-                        <p>Newest actions from tasks, uploads, and folders.</p>
-                        <div class="activity-list" id="recent-activity-list">
-                            <p class="empty-activity">No activity yet. Start by adding tasks or uploading material.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="todo-section-group">
-                    <div class="todo-list-group">
-                        <h3>To Do</h3>
-                        <div class="todo-list" id="home-todo-list">
-                            <p class="empty-tasks">No active tasks yet. Add a task to start your day.</p>
-                        </div>
-                    </div>
-                    <div class="todo-list-group completed-group">
-                        <h3>Completed</h3>
-                        <div class="todo-list" id="home-completed-list">
-                            <p class="empty-tasks">No completed tasks yet.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="members-panel" class="members-panel page-panel hidden" data-page="members">
-            <div class="members-header insights-header">
-                <div>
-                    <h1>Class Contribution</h1>
-                    <p>Track overall class activity, study output, and contribution momentum without showing account details anywhere in the interface.</p>
-                </div>
-            </div>
-            <div class="contributors-grid insights-grid" id="contributors-grid"></div>
-        </section>
-
-        <!-- Folder Section -->
-        <section class="folder-section page-panel hidden" data-page="folders" id="folder-section">
-            <h2>Your Folders</h2>
-            <button class="add-folder-btn" id="add-folder-btn">+ Create Folder</button>
-            <div class="folders-list" id="folders-list">
-                <!-- Dynamically injected folder cards -->
-            </div>
-        </section>
-
-        <section class="folder-detail-section hidden" id="folder-detail-section">
-            <div class="folder-detail-header">
-                <button class="back-button" id="folder-back-btn"><span class="material-icons">arrow_back</span> Back to Folders</button>
-                <h2 id="folder-detail-title">Folder Details</h2>
-            </div>
-            <div class="folder-detail-list" id="folder-detail-list">
-                <p class="empty-folder-detail">Select a folder to see the files inside it.</p>
-            </div>
-        </section>
-
-        <!-- Task Summary Section -->
-        <section id="tasks-summary-panel" class="task-summary page-panel hidden" data-page="tasks">
-            <div class="task-section-header">
-                <div>
-                    <h2>Task Summary</h2>
-                    <p>Track your saved problems and manage your daily task flow.</p>
-                </div>
-            </div>
-            <div class="task-command-center">
-                <article class="task-spotlight-card">
-                    <span class="workspace-badge">Task Spotlight</span>
-                    <h3 id="task-spotlight-title">No saved problems yet</h3>
-                    <p id="task-spotlight-copy">Your strongest problem entry, review target, or latest solved item will appear here.</p>
-                </article>
-                <div class="task-filter-bar">
-                    <input type="search" id="task-search-input" placeholder="Search titles, topics, lessons, answers">
-                    <select id="task-course-filter">
-                        <option value="All">All Courses</option>
-                        <option value="CE">CE</option>
-                        <option value="EE">EE</option>
-                    </select>
-                    <select id="task-attachment-filter">
-                        <option value="all">All Attachments</option>
-                        <option value="with">With Attachment</option>
-                        <option value="without">Without Attachment</option>
-                    </select>
-                    <select id="task-sort-select">
-                        <option value="newest">Newest First</option>
-                        <option value="title">Title A-Z</option>
-                        <option value="course">Course</option>
-                        <option value="lesson">Lesson</option>
-                    </select>
-                </div>
-            </div>
-            <div class="task-metrics" id="task-metrics"></div>
-            <div class="task-cards" id="task-summary-cards">
-                <!-- Dynamically injected task cards -->
-            </div>
-        </section>
-
-        <!-- Library Review Section -->
-        <section id="library-panel" class="library-section page-panel hidden" data-page="library">
-            <div class="library-header">
-                <div>
-                    <h2>Library Review</h2>
-                    <p>Browse uploaded reviewer materials, scan file details, and open the item you need fast.</p>
-                </div>
-                <button type="button" class="setting-btn" data-page="library-upload">Upload Material</button>
-            </div>
-            <div class="library-summary" id="library-summary">
-                <div class="library-stat-card">
-                    <span class="library-stat-number" id="library-total-count">0</span>
-                    <span class="library-stat-label">Files</span>
-                </div>
-                <div class="library-stat-card">
-                    <span class="library-stat-number" id="library-image-count">0</span>
-                    <span class="library-stat-label">Images</span>
-                </div>
-                <div class="library-stat-card">
-                    <span class="library-stat-number" id="library-text-count">0</span>
-                    <span class="library-stat-label">Text Docs</span>
-                </div>
-            </div>
-            <div class="library-controls">
-                <input type="text" id="library-search" placeholder="Search library items...">
-                <select id="library-discipline-filter">
-                    <option value="All">All Courses</option>
-                    <option value="CE">CE</option>
-                    <option value="EE">EE</option>
-                </select>
-            </div>
-            <div class="library-list" id="library-list">
-                <p class="empty-library">No files uploaded yet. Upload material from a folder to populate the library.</p>
-            </div>
-        </section>
-
-        <section id="library-upload-panel" class="page-panel hidden" data-page="library-upload">
-            <div class="problem-card">
-                <div class="problem-card-header">
-                    <h2>Library Upload</h2>
-                    <p>Upload reviewer materials to the library with a folder, course, and lesson.</p>
-                </div>
-                <form id="library-upload-page-form">
-                    <div class="form-row">
-                        <label for="library-upload-folder">Folder</label>
-                        <select id="library-upload-folder" required></select>
-                    </div>
-                    <div class="form-row">
-                        <label for="library-upload-folder-name">Or type a folder name</label>
-                        <input type="text" id="library-upload-folder-name" placeholder="Create or reuse a folder name">
-                    </div>
-                    <div class="form-row">
-                        <label for="library-upload-course">Course</label>
-                        <select id="library-upload-course" required>
-                            <option value="CE">CE</option>
-                            <option value="EE">EE</option>
-                        </select>
-                    </div>
-                    <div class="form-row">
-                        <label for="library-upload-lesson-page">Lesson</label>
-                        <input type="text" id="library-upload-lesson-page" placeholder="e.g. Lesson 1 or Circuits Review" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="library-upload-drive-link">Google Drive Link (Optional)</label>
-                        <input type="url" id="library-upload-drive-link" placeholder="https://drive.google.com/...">
-                    </div>
-                    <div class="form-row upload-row">
-                        <label>Choose Material or Use Drive Link</label>
-                        <div class="upload-action-row">
-                            <label class="file-upload-label" for="library-upload-file"><span class="material-icons">attach_file</span> Choose File</label>
-                            <label class="file-upload-label" for="library-upload-camera"><span class="material-icons">photo_camera</span> Take Photo</label>
-                        </div>
-                        <input type="file" id="library-upload-file" accept="image/*,.pdf,.doc,.docx,.txt,.csv,.json,.js,.css,.html" hidden>
-                        <input type="file" id="library-upload-camera" accept="image/*" capture="environment" hidden>
-                        <span id="library-upload-file-name" class="file-name">No file selected</span>
-                    </div>
-                    <button type="submit" class="submit-problem-btn">Upload to Library</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- Task Page Section -->
-        <section id="tasks-panel" class="task-page-section page-panel hidden" data-page="tasks">
-            <div class="problem-card">
-                <div class="problem-card-header">
-                    <h2>New Problem Entry</h2>
-                    <p>Add a problem, save the final answer, and attach one supporting solution file.</p>
-                </div>
-                <form id="new-problem-form">
-                    <div class="form-row">
-                        <label for="topic-input">Topic</label>
-                        <input type="text" id="topic-input" placeholder="Enter topic name" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="discipline-select">Course</label>
-                        <select id="discipline-select" required>
-                            <option value="CE">CE</option>
-                            <option value="EE">EE</option>
-                        </select>
-                    </div>
-                    <div class="form-row lesson-row">
-                        <label for="lesson-select">Select Lesson</label>
-                        <div class="lesson-select-row">
-                            <select id="lesson-select" required>
-                                <option value="Lesson 1">Lesson 1</option>
-                                <option value="Lesson 2">Lesson 2</option>
-                                <option value="Lesson 3">Lesson 3</option>
-                            </select>
-                            <button type="button" id="add-lesson-btn" class="add-lesson-btn">+</button>
-                        </div>
-                    </div>
-                    <div class="form-row">
-                        <label for="problem-title">Problem Title</label>
-                        <input type="text" id="problem-title" placeholder="PROBLEM SET" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="problem-notes">Working Notes / Problem Statement</label>
-                        <textarea id="problem-notes" placeholder="Type out the given values, formulas used, or general notes here..."></textarea>
-                    </div>
-                    <div class="form-row upload-row">
-                        <label>Problem Photo (Optional)</label>
-                        <div class="upload-action-row">
-                            <label class="file-upload-label" for="problem-photo-upload"><span class="material-icons">attach_file</span> Choose Photo</label>
-                            <label class="file-upload-label" for="problem-photo-camera-upload"><span class="material-icons">photo_camera</span> Take Photo</label>
-                        </div>
-                        <input type="file" id="problem-photo-upload" accept="image/*" hidden>
-                        <input type="file" id="problem-photo-camera-upload" accept="image/*" capture="environment" hidden>
-                        <span id="problem-photo-file-name" class="file-name">No photo selected</span>
-                    </div>
-                    <div class="form-row">
-                        <label for="final-answer">Final Answer</label>
-                        <input type="text" id="final-answer" placeholder="e.g. V = 220 Volts" required>
-                    </div>
-                    <div class="form-row upload-row">
-                        <label>Upload Solution Image (Required):</label>
-                        <div class="upload-action-row">
-                            <label class="file-upload-label" for="solution-upload"><span class="material-icons">attach_file</span> Choose File</label>
-                            <label class="file-upload-label" for="solution-camera-upload"><span class="material-icons">photo_camera</span> Take Photo</label>
-                        </div>
-                        <input type="file" id="solution-upload" accept="image/*,.pdf,.doc,.docx,.txt,.csv,.json,.js,.css,.html" hidden>
-                        <input type="file" id="solution-camera-upload" accept="image/*" capture="environment" hidden>
-                        <span id="selected-file-name" class="file-name">No file selected</span>
-                    </div>
-                    <button type="submit" class="submit-problem-btn">Submit &amp; Save</button>
-                </form>
-            </div>
-        </section>
-
-        <!-- Folder Modal for Creating Folder -->
-        <div class="modal" id="add-folder-modal">
-            <div class="modal-content">
-                <span class="close-btn" id="close-folder-modal-btn">&times;</span>
-                <h3>Create New Folder</h3>
-                <form id="add-folder-form">
-                    <label for="folder-name">Folder Name</label>
-                    <input type="text" id="folder-name" name="folder-name" required>
-
-                    <button type="submit" id="submit-folder-btn">Create Folder</button>
-                </form>
-            </div>
+      <section id="shipments" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Lost Inbound Shipments</span>
+            <h2>Shipment tracking</h2>
+          </div>
+          <button id="track-shipment-btn" class="primary-btn" type="button">Track New Shipment</button>
         </div>
-
-        <section id="settings-panel" class="page-panel hidden" data-page="settings">
-            <div class="settings-panel-card">
-                <h2>Settings</h2>
-                <p>Customize your student workshop experience here with quick tools and app actions.</p>
-                <div class="settings-grid">
-                    <div class="setting-item profile-setting-item">
-                        <h3>Edit Profile</h3>
-                        <p>Update your display name, course, and profile picture.</p>
-                        <form id="profile-form" class="profile-form">
-                            <input type="text" id="profile-name-input" placeholder="Display name" required>
-                            <select id="profile-course-select" required>
-                                <option value="CE">CE</option>
-                                <option value="EE">EE</option>
-                            </select>
-                            <div class="upload-action-row">
-                                <label class="file-upload-label" for="profile-picture-input"><span class="material-icons">image</span> Choose Photo</label>
-                            </div>
-                            <input type="file" id="profile-picture-input" accept="image/*" hidden>
-                            <span id="profile-picture-name" class="file-name">Keep current photo</span>
-                            <button type="submit" class="setting-btn">Save Profile</button>
-                        </form>
-                    </div>
-                    <div class="setting-item">
-                        <h3>Theme Mode</h3>
-                        <p>Switch between default and a darker study-friendly look.</p>
-                        <button id="theme-toggle-btn" class="setting-btn">Enable Dark Mode</button>
-                    </div>
-                    <div class="setting-item">
-                        <h3>App Data</h3>
-                        <p>Reset saved folders, uploads, tasks, and activity history.</p>
-                        <button id="clear-storage-btn" class="setting-btn danger">Clear App Data</button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="admin-panel" class="admin-section page-panel hidden" data-page="admin">
-            <div class="admin-header">
-                <h2>Admin Tools</h2>
-                <p>Manage access quietly from here without exposing account lists, names, or logs in the system.</p>
-            </div>
-            <div class="admin-tools-card">
-                <h3>Admin Support Tools</h3>
-                <p>Create student or admin access from the support page when needed.</p>
-                <form id="admin-create-account-form" class="admin-create-form">
-                    <input type="text" id="admin-create-username" placeholder="@username" required>
-                    <input type="text" id="admin-create-name" placeholder="Full name" required>
-                    <input type="password" id="admin-create-password" placeholder="Temporary password" required>
-                    <select id="admin-create-course" required>
-                        <option value="CE">CE</option>
-                        <option value="EE">EE</option>
-                    </select>
-                    <select id="admin-create-role" required>
-                        <option value="STUDENT">Student</option>
-                        <option value="ADMIN">Admin</option>
-                    </select>
-                    <button type="submit" class="setting-btn">Create Account</button>
-                </form>
-            </div>
-            <div class="admin-quiet-note">
-                <h3>Privacy-first view</h3>
-                <p>This panel keeps account information out of sight while preserving login and admin creation features behind the scenes.</p>
-            </div>
-        </section>
-
-        <!-- File Upload Modal -->
-        <div class="modal" id="upload-file-modal">
-            <div class="modal-content">
-                <span class="close-btn" id="close-upload-modal-btn">&times;</span>
-                <h3>Upload Material</h3>
-                <form id="upload-file-form">
-                    <div class="form-row">
-                        <label for="upload-discipline">Course</label>
-                        <select id="upload-discipline" name="upload-discipline" required>
-                            <option value="CE">CE</option>
-                            <option value="EE">EE</option>
-                        </select>
-                    </div>
-                    <div class="form-row">
-                        <label for="upload-lesson">Lesson</label>
-                        <input type="text" id="upload-lesson" name="upload-lesson" placeholder="e.g. Lesson 1 or Circuits Review" required>
-                    </div>
-                    <label for="file-upload">Select File</label>
-                    <div class="upload-action-row">
-                        <label class="file-upload-label" for="file-upload"><span class="material-icons">attach_file</span> Choose File</label>
-                        <label class="file-upload-label" for="camera-upload"><span class="material-icons">photo_camera</span> Take Photo</label>
-                    </div>
-                    <input type="file" id="file-upload" name="file-upload" accept="image/*,.pdf,.doc,.docx,.txt,.csv,.json,.js,.css,.html" hidden>
-                    <input type="file" id="camera-upload" name="camera-upload" accept="image/*" capture="environment" hidden>
-                    <span id="upload-file-name" class="file-name">No file selected</span>
-
-                    <button type="submit" id="submit-file-btn">Upload</button>
-                </form>
-            </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Shipment ID</th>
+                <th>Tracking #</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="shipments-table-body">
+              <tr>
+                <td>FBA17X9Q2</td>
+                <td>1Z9842W039</td>
+                <td>May 9, 2026</td>
+                <td><span class="status warning">Investigate</span></td>
+                <td><button class="text-btn" type="button">Open case</button></td>
+              </tr>
+              <tr>
+                <td>FBA16K8L7</td>
+                <td>TBA3084412</td>
+                <td>May 6, 2026</td>
+                <td><span class="status success">Received</span></td>
+                <td><button class="text-btn" type="button">View</button></td>
+              </tr>
+              <tr>
+                <td>FBA15M3P1</td>
+                <td>940551120</td>
+                <td>May 1, 2026</td>
+                <td><span class="status danger">Missing units</span></td>
+                <td><button class="text-btn" type="button">Open case</button></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </section>
 
-        <!-- Edit File Modal -->
-        <div class="modal" id="edit-file-modal">
-            <div class="modal-content">
-                <span class="close-btn" id="close-edit-modal-btn">&times;</span>
-                <h3>Edit Uploaded Material</h3>
-                <form id="edit-file-form">
-                    <p id="edit-file-name-display" class="edit-file-name"></p>
-                    <div class="form-row">
-                        <label for="edit-upload-discipline">Course</label>
-                        <select id="edit-upload-discipline" required>
-                            <option value="CE">CE</option>
-                            <option value="EE">EE</option>
-                        </select>
-                    </div>
-                    <div class="form-row">
-                        <label for="edit-upload-lesson">Lesson</label>
-                        <input type="text" id="edit-upload-lesson" name="edit-upload-lesson" placeholder="e.g. Lesson 1 or Circuits Review" required>
-                    </div>
-                    <div class="form-row">
-                        <label for="edit-file-upload">Replace File (optional)</label>
-                        <div class="upload-action-row">
-                            <label class="file-upload-label" for="edit-file-upload"><span class="material-icons">attach_file</span> Choose File</label>
-                            <label class="file-upload-label" for="edit-camera-upload"><span class="material-icons">photo_camera</span> Take Photo</label>
-                        </div>
-                        <input type="file" id="edit-file-upload" name="edit-file-upload" accept="image/*,.pdf,.doc,.docx,.txt,.csv,.json,.js,.css,.html" hidden>
-                        <input type="file" id="edit-camera-upload" name="edit-camera-upload" accept="image/*" capture="environment" hidden>
-                        <span id="edit-selected-file-name" class="file-name">No file selected</span>
-                    </div>
-                    <button type="submit" id="submit-edit-file-btn">Save Changes</button>
-                </form>
-            </div>
+      <section id="cases" class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Case Status</span>
+            <h2>Reimbursement case timeline</h2>
+          </div>
+          <button class="secondary-btn" type="button">View All Cases</button>
         </div>
-
-        <!-- File Preview Modal -->
-        <div class="modal" id="file-preview-modal">
-            <div class="modal-content preview-content">
-                <span class="close-btn" id="close-preview-modal-btn">&times;</span>
-                <h3 id="preview-file-name">File Preview</h3>
-                <p id="preview-file-details" class="file-details">Select a file from the library to review its details.</p>
-                <pre id="preview-file-content" class="file-preview-text">Preview will appear here when you select a file.</pre>
-            </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <span class="status warning">Awaiting Amazon</span>
+            <h3>CASE-92841 · FBA17X9Q2</h3>
+            <p>Documentation submitted for missing units. Follow-up scheduled in 24 hours.</p>
+          </article>
+          <article class="case-card">
+            <span class="status success">Reimbursed</span>
+            <h3>CASE-92118 · FBA14A6D4</h3>
+            <p>$1,840.22 credited after proof-of-delivery review.</p>
+          </article>
+          <article class="case-card">
+            <span class="status neutral">Draft</span>
+            <h3>CASE-93002 · FBA15M3P1</h3>
+            <p>Needs invoice and unit reconciliation before submission.</p>
+          </article>
         </div>
+      </section>
 
-        <div class="modal" id="task-post-modal">
-            <div class="modal-content preview-content">
-                <span class="close-btn" id="close-task-post-modal-btn">&times;</span>
-                <h3 id="task-post-title">Problem Post</h3>
-                <p id="task-post-details" class="file-details">Problem details will appear here.</p>
-                <div id="task-post-body" class="task-post-body"></div>
-            </div>
+      <section id="payments" class="dashboard-section payment-grid">
+        <div>
+          <span class="eyebrow">Payment Management</span>
+          <h2>Add payment info</h2>
+          <p>Use this panel for Stripe Elements or PayPal SDK. Never store raw card data in the browser.</p>
+          <div class="mock-card-form" aria-label="Payment form placeholder">
+            <div>•••• •••• •••• 4242</div>
+            <span>Stripe Elements placeholder</span>
+          </div>
+          <button class="primary-btn" type="button">Update Payment Method</button>
         </div>
-    </div>
+        <div class="payment-history">
+          <h3>Subscription</h3>
+          <p><strong>Recovery Growth Plan</strong></p>
+          <p>Next billing: June 13, 2026</p>
+          <button class="text-btn" type="button">Change Subscription Plan</button>
+        </div>
+      </section>
+    </main>
 
-    <script src="scripts.js"></script>
+    <footer id="help" class="dashboard-footer">
+      <a href="#">Terms of Service</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Help</a>
+      <span>Contact: support@clawback.example</span>
+    </footer>
+  </div>
+
+  <script src="scripts.js"></script>
 </body>
 
 </html>
