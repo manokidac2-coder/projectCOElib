@@ -1,117 +1,148 @@
-document.addEventListener('DOMContentLoaded', function () {
-    const LOCAL_STORAGE_USERS = 'studentWorkplaceUsers';
-    const LOCAL_STORAGE_CURRENT_USER = 'studentWorkplaceCurrentUser';
-    const loginForm = document.getElementById('auth-login-form');
-    const registerForm = document.getElementById('auth-register-form');
-    const authToggleLink = document.getElementById('auth-toggle-link');
-    const authMessage = document.getElementById('auth-message');
-    const authFormTitle = document.getElementById('auth-form-title');
-    const authFooterText = document.getElementById('auth-footer-text');
-    const authAdminNote = document.getElementById('auth-admin-note');
-    const seedAdmins = [
-        { username: '@Matt', password: 'Panahon', role: 'ADMIN', name: 'Engr. Rssll', discipline: 'EE', createdAt: new Date().toLocaleDateString() },
-        { username: 'Manoki', password: 'Manoki.24', role: 'ADMIN', name: 'Manoki', discipline: 'EE', createdAt: new Date().toLocaleDateString() }
-    ];
+document.addEventListener('DOMContentLoaded', () => {
+  const USERS_KEY = 'clawBackUsers';
+  const CURRENT_USER_KEY = 'clawBackCurrentUser';
+  const registerForm = document.getElementById('auth-register-form');
+  const loginForm = document.getElementById('auth-login-form');
+  const message = document.getElementById('auth-message');
+  const amazonButton = document.getElementById('amazon-connect-btn');
+  const passwordInput = document.getElementById('register-password-input');
+  const strengthBar = document.getElementById('password-strength-bar');
+  const strengthText = document.getElementById('password-strength-text');
 
-    const seedStudents = [
-        { username: '@panahon', password: 'student123', role: 'STUDENT', name: 'Matt Rivera', discipline: 'EE', createdAt: new Date().toLocaleDateString() },
-    ];
-
-    function getUsers() {
-        const stored = localStorage.getItem(LOCAL_STORAGE_USERS);
-        if (!stored) return [];
-        try {
-            return JSON.parse(stored);
-        } catch (error) {
-            console.error('Unable to parse stored users:', error);
-            return [];
-        }
+  function getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    } catch (error) {
+      console.error('Unable to parse CLAW BACK users:', error);
+      return [];
     }
+  }
 
-    function saveUsers(users) {
-        localStorage.setItem(LOCAL_STORAGE_USERS, JSON.stringify(users));
-    }
+  function saveUsers(users) {
+    localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  }
 
-    function initUsers() {
-        const users = getUsers();
-        const initialAccounts = [...seedAdmins, ...seedStudents];
-        const mergedUsers = [...users];
+  function setCurrentUser(user) {
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+  }
 
-        initialAccounts.forEach(account => {
-            const exists = mergedUsers.some(user => user.username.toLowerCase() === account.username.toLowerCase());
-            if (!exists) {
-                mergedUsers.push(account);
-            }
-        });
+  function setMessage(text, type = 'info') {
+    if (!message) return;
+    message.textContent = text;
+    message.dataset.type = type;
+  }
 
-        if (mergedUsers.length !== users.length || users.length === 0) {
-            saveUsers(mergedUsers);
-        }
+  function scorePassword(password) {
+    let score = 0;
+    if (password.length >= 8) score += 1;
+    if (/[A-Z]/.test(password)) score += 1;
+    if (/\d/.test(password)) score += 1;
+    if (/[^A-Za-z0-9]/.test(password)) score += 1;
+    return score;
+  }
 
-        return mergedUsers;
-    }
+  function updatePasswordStrength() {
+    if (!passwordInput || !strengthBar || !strengthText) return;
+    const score = scorePassword(passwordInput.value);
+    const labels = ['Too short', 'Basic', 'Good', 'Strong', 'Excellent'];
+    strengthBar.style.width = `${Math.max(score, passwordInput.value ? 1 : 0) * 25}%`;
+    strengthBar.dataset.score = String(score);
+    strengthText.textContent = passwordInput.value ? `Password strength: ${labels[score]}` : 'Use at least 8 characters with a number and special character.';
+  }
 
-    function setMessage(message, isError = false) {
-        if (!authMessage) return;
-        authMessage.textContent = message;
-        authMessage.style.color = isError ? '#f87171' : '#86efac';
-    }
-
-    function showLogin() {
-        if (loginForm) loginForm.classList.remove('hidden');
-        if (registerForm) {
-            registerForm.classList.add('hidden');
-            registerForm.hidden = true;
-        }
-        if (authFormTitle) authFormTitle.textContent = 'Login';
-        if (authFooterText) authFooterText.textContent = 'Need an account?';
-        if (authToggleLink) authToggleLink.textContent = 'Ask an admin';
-        if (authAdminNote) authAdminNote.hidden = false;
-        setMessage('');
-    }
-
-    function showRegister() {
-        showLogin();
-        setMessage('Accounts can only be created by admins.', true);
-    }
-
-    function redirectIfLoggedIn() {
-        const currentUser = JSON.parse(localStorage.getItem(LOCAL_STORAGE_CURRENT_USER) || 'null');
-        if (currentUser) {
-            window.location.href = 'index.html';
-        }
-    }
-
-    redirectIfLoggedIn();
-    initUsers();
-
-    authToggleLink?.addEventListener('click', function (event) {
-        event.preventDefault();
-        showRegister();
+  document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const input = document.getElementById(button.dataset.togglePassword);
+      const icon = button.querySelector('.material-icons');
+      if (!input || !icon) return;
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      button.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
     });
+  });
 
-    loginForm?.addEventListener('submit', function (event) {
-        event.preventDefault();
-        const username = document.getElementById('login-username-input')?.value.trim();
-        const password = document.getElementById('login-password-input')?.value.trim();
-        if (!username || !password) {
-            setMessage('Enter both username and password.', true);
-            return;
-        }
+  passwordInput?.addEventListener('input', updatePasswordStrength);
 
-        const users = getUsers();
-        const matched = users.find(user => user.username.toLowerCase() === username.toLowerCase() && user.password === password);
-        if (!matched) {
-            setMessage('Invalid username or password.', true);
-            return;
-        }
+  amazonButton?.addEventListener('click', () => {
+    const amazonUser = {
+      email: 'seller-central@clawbackrecovery.com',
+      name: 'Amazon Seller',
+      amazonConnected: true,
+      createdAt: new Date().toISOString(),
+    };
+    const users = getUsers();
+    if (!users.some((user) => user.email === amazonUser.email)) {
+      saveUsers([...users, amazonUser]);
+    }
+    setCurrentUser(amazonUser);
+    setMessage('Amazon Seller Central connection request saved. Redirecting to dashboard...', 'success');
+    window.setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 700);
+  });
 
-        localStorage.setItem(LOCAL_STORAGE_CURRENT_USER, JSON.stringify(matched));
-        window.location.href = 'index.html';
-    });
+  registerForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = document.getElementById('register-email-input')?.value.trim().toLowerCase();
+    const password = document.getElementById('register-password-input')?.value || '';
+    const confirm = document.getElementById('register-confirm-input')?.value || '';
+    const acceptedTerms = document.getElementById('terms-checkbox')?.checked;
 
-    registerForm?.addEventListener('submit', function (event) {
-        event.preventDefault();
-        setMessage('Accounts can only be created by admins.', true);
-    });
+    if (!email || !password || !confirm) {
+      setMessage('Enter an email address, password, and confirmation password.', 'error');
+      return;
+    }
+
+    if (password !== confirm) {
+      setMessage('Passwords do not match.', 'error');
+      return;
+    }
+
+    if (scorePassword(password) < 3) {
+      setMessage('Choose a stronger password before creating your account.', 'error');
+      return;
+    }
+
+    if (!acceptedTerms) {
+      setMessage('Accept the Terms of Service and Privacy Policy to continue.', 'error');
+      return;
+    }
+
+    const users = getUsers();
+    if (users.some((user) => user.email === email)) {
+      setMessage('An account already exists for that email. Please login instead.', 'error');
+      return;
+    }
+
+    const newUser = {
+      email,
+      password,
+      name: email.split('@')[0].replace(/[._-]/g, ' '),
+      amazonConnected: false,
+      createdAt: new Date().toISOString(),
+    };
+
+    saveUsers([...users, newUser]);
+    setCurrentUser(newUser);
+    setMessage('Account created. Redirecting to your dashboard...', 'success');
+    window.setTimeout(() => {
+      window.location.href = 'dashboard.html';
+    }, 700);
+  });
+
+  loginForm?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const email = document.getElementById('login-email-input')?.value.trim().toLowerCase();
+    const password = document.getElementById('login-password-input')?.value || '';
+    const matched = getUsers().find((user) => user.email === email && (user.password === password || user.amazonConnected));
+
+    if (!matched) {
+      setMessage('Invalid email or password.', 'error');
+      return;
+    }
+
+    setCurrentUser(matched);
+    window.location.href = 'dashboard.html';
+  });
 });
